@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <title>Tableline · Restaurant control room</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <main id="auth-screen" class="auth-layout">
+      <section class="auth-hero">
+        <div class="brand-mark">T</div>
+        <p class="eyebrow">Food App · Restaurant workspace</p>
+        <h1>Good food deserves a calm control room.</h1>
+        <p class="hero-copy">Keep your menu accurate, your kitchen moving, and your delivery handoff visible from one focused workspace.</p>
+        <div class="hero-notes"><span>Live order flow</span><span>Menu control</span><span>Settlement clarity</span></div>
+      </section>
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-heading"><p class="eyebrow">Welcome in</p><h2 id="auth-title">Run your restaurant</h2><p>Sign in or create a restaurant account to start.</p></div>
+        <div class="tabs" role="tablist"><button class="tab is-active" data-auth-tab="login" role="tab">Sign in</button><button class="tab" data-auth-tab="register" role="tab">Register</button></div>
+        <form id="login-form" class="auth-form" novalidate>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@restaurant.com" required /></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required /></label>
+          <button class="button button-primary button-wide" type="submit">Enter workspace <span>↗</span></button>
+        </form>
+        <form id="register-form" class="auth-form is-hidden" novalidate>
+          <label>Restaurant name<input name="restaurantName" type="text" placeholder="The Green Table" required /></label>
+          <label>Owner email<input name="email" type="email" placeholder="you@restaurant.com" required /></label>
+          <label>Password<input name="password" type="password" placeholder="At least 8 characters" minlength="8" required /></label>
+          <label>Phone <span class="muted">(optional)</span><input name="phone" type="tel" placeholder="+91 98765 43210" /></label>
+          <button class="button button-primary button-wide" type="submit">Create restaurant <span>↗</span></button>
+        </form>
+        <p id="auth-message" class="form-message" role="alert"></p>
+      </section>
+    </main>
+
+    <div id="app-shell" class="app-shell is-hidden">
+      <aside class="sidebar">
+        <div class="sidebar-top"><div class="brand-mark small">T</div><span class="brand-name">tableline</span></div>
+        <div class="restaurant-chip"><span class="avatar" id="restaurant-avatar">GT</span><div><strong id="restaurant-name">Restaurant</strong><small id="restaurant-status">Pending review</small></div><span class="status-dot" id="online-dot"></span></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button data-view="dashboard" class="nav-item is-active"><span>◫</span>Overview</button>
+          <button data-view="orders" class="nav-item"><span>↗</span>Orders <b id="order-badge" class="nav-badge is-hidden">0</b></button>
+          <button data-view="menu" class="nav-item"><span>◇</span>Menu</button>
+          <button data-view="profile" class="nav-item"><span>◎</span>Restaurant</button>
+        </nav>
+        <div class="sidebar-bottom"><button id="notifications-button" class="nav-item"><span>◌</span>Notifications <b id="notification-badge" class="nav-badge is-hidden">0</b></button><button id="logout-button" class="nav-item muted-action"><span>↪</span>Sign out</button></div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar"><div><p class="eyebrow" id="page-kicker">Restaurant workspace</p><h1 id="page-title">Overview</h1></div><div class="topbar-actions"><div id="live-indicator" class="live-indicator is-offline"><span></span>Connecting…</div><button id="quick-order-button" class="button button-secondary">View active orders <span>→</span></button></div></header>
+        <div id="approval-banner" class="approval-banner is-hidden"></div>
+        <div id="view-dashboard" class="view-panel"></div>
+        <div id="view-orders" class="view-panel is-hidden"></div>
+        <div id="view-menu" class="view-panel is-hidden"></div>
+        <div id="view-profile" class="view-panel is-hidden"></div>
+      </section>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+
+
